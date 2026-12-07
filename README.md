@@ -33,3 +33,26 @@ openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out privada.pem
 openssl rsa -in privada.pem -pubout -out publica.pem
 ```
 Use `publica.pem` para cifrar e `privada.pem` para decifrar.
+
+## Assinatura digital de PDF (X.509 + PAdES)
+
+Funcionalidades: geração de chave RSA-2048 e certificado X.509 autoassinado, assinatura digital incorporada em PDF (padrão PAdES, via pyHanko), validação da assinatura e detecção de alterações depois de assinado.
+
+Uso pela linha de comando:
+```
+python assinatura_cli.py gerar-certificado --nome "Seu Nome" --org "Sua Organizacao" --pais BR --dias 365
+python assinatura_cli.py assinar --pdf documento.pdf --chave chaves/chave_privada.pem --certificado chaves/certificado.crt --saida documento_assinado.pdf
+python assinatura_cli.py validar --pdf documento_assinado.pdf
+```
+
+A chave privada gerada em `chaves/` nao deve ser publicada; o `.gitignore` ja cobre arquivos `.pem`. O certificado publico (`chaves/certificado.crt`) pode ser compartilhado. A pasta `exemplos/` traz um certificado publico gerado pela aplicacao e PDFs de teste (original, assinado e alterado).
+
+A validacao separa tres resultados:
+- **Integridade:** o conteudo assinado nao foi alterado.
+- **Assinatura valida para o documento:** a assinatura confere com a chave do certificado e a integridade esta preservada.
+- **Certificado confiavel:** a cadeia chega a uma raiz confiavel. Com certificado autoassinado, este resultado e sempre "nao".
+
+Limitacoes conhecidas:
+- A assinatura so esta disponivel pela linha de comando. A interface web cobre apenas a cifragem de arquivos.
+- A compatibilidade com o Adobe Acrobat Reader precisa ser verificada abrindo `exemplos/documento_assinado.pdf` no proprio programa.
+- Nao ha carimbo de tempo (timestamp) nem uma cadeia de certificados de uma autoridade certificadora.

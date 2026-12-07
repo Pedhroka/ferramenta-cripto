@@ -1,2 +1,4 @@
 flask>=3.0
 pytest>=8.0
+cryptography>=42
+pyhanko>=0.25

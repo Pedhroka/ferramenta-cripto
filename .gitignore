@@ -16,3 +16,6 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+
+# Chaves e certificados gerados pela assinatura (o exemplo publico fica em exemplos/)
+chaves/
