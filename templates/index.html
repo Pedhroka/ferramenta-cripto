@@ -4,58 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Criptografia híbrida de documentos</title>
-  <style>
-    body{font-family:system-ui,-apple-system,sans-serif;max-width:980px;margin:0 auto;padding:16px;background:#f5f6f8;color:#1c1e21}
-    h1{font-size:1.4rem;margin-bottom:4px}
-    .sub{color:#555;margin-top:0}
-    section{background:#fff;border-radius:10px;padding:16px;margin:12px 0;box-shadow:0 1px 3px #0002}
-    h2{font-size:1.05rem;margin:0 0 8px}
-    p{margin:6px 0;font-size:.93rem}
-    label{display:block;margin:8px 0 4px;font-weight:500;font-size:.9rem}
-    input[type="file"]{padding:7px;border:1px solid #bbb;border-radius:6px;font-size:.9rem;background:#fcfcfd;max-width:100%}
-    button{cursor:pointer;border:1px solid #3b6fd4;background:#eaf0ff;color:#1d3f8f;border-radius:6px;padding:7px 14px;margin-top:10px;font-size:.9rem;font-weight:500}
-    button:hover{background:#d5e2ff}
-    .alerta-erro{background:#fdecea;border:1px solid #f0b8a0;color:#8e1f14;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.92rem}
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>Criptografia híbrida de documentos</h1>
-  <p class="sub">Ambiente educacional. Use somente arquivos de teste, rodando em localhost.</p>
+  <main>
+    <h1>Criptografia híbrida de documentos</h1>
+    <p class="sub">Ambiente educacional. Use somente arquivos de teste, rodando em localhost.</p>
 
-  {% if erro %}
-    <div class="alerta-erro"><strong>Erro:</strong> {{ erro }}</div>
-  {% endif %}
+    {% if erro %}
+      <div class="alerta-erro"><strong>Erro:</strong> {{ erro }}</div>
+    {% endif %}
 
-  <section>
-    <h2>1. Cifrar</h2>
-    <p class="sub">Envie o arquivo e a chave pública do destinatário (<code>publica.pem</code>).</p>
-    <form method="post" action="{{ url_for('rota_cifrar') }}" enctype="multipart/form-data">
-      <label for="arquivo">Arquivo:</label>
-      <input id="arquivo" type="file" name="arquivo" required>
+    <section>
+      <h2>1. Cifrar</h2>
+      <p class="sub">Envie o arquivo e a chave pública do destinatário (<code>publica.pem</code>).</p>
+      <form method="post" action="{{ url_for('rota_cifrar') }}" enctype="multipart/form-data">
+        <label for="arquivo">Arquivo:</label>
+        <input id="arquivo" type="file" name="arquivo" required>
 
-      <label for="chave_publica">Chave pública:</label>
-      <input id="chave_publica" type="file" name="chave_publica" accept=".pem" required>
+        <label for="chave_publica">Chave pública:</label>
+        <input id="chave_publica" type="file" name="chave_publica" accept=".pem" required>
 
-      <div>
-        <button type="submit">Cifrar e baixar pacote</button>
-      </div>
-    </form>
-  </section>
+        <div>
+          <button type="submit">Cifrar e baixar pacote</button>
+        </div>
+      </form>
+    </section>
 
-  <section>
-    <h2>2. Decifrar</h2>
-    <p class="sub">Envie o <code>pacote_cifrado.zip</code> e a sua chave privada (<code>privada.pem</code>).</p>
-    <form method="post" action="{{ url_for('rota_decifrar') }}" enctype="multipart/form-data">
-      <label for="pacote">Pacote:</label>
-      <input id="pacote" type="file" name="pacote" accept=".zip" required>
+    <section>
+      <h2>2. Decifrar</h2>
+      <p class="sub">Envie o <code>pacote_cifrado.zip</code> e a sua chave privada (<code>privada.pem</code>).</p>
+      <form method="post" action="{{ url_for('rota_decifrar') }}" enctype="multipart/form-data">
+        <label for="pacote">Pacote:</label>
+        <input id="pacote" type="file" name="pacote" accept=".zip" required>
 
-      <label for="chave_privada">Chave privada:</label>
-      <input id="chave_privada" type="file" name="chave_privada" accept=".pem" required>
+        <label for="chave_privada">Chave privada:</label>
+        <input id="chave_privada" type="file" name="chave_privada" accept=".pem" required>
 
-      <div>
-        <button type="submit">Decifrar</button>
-      </div>
-    </form>
-  </section>
+        <div>
+          <button type="submit">Decifrar</button>
+        </div>
+      </form>
+    </section>
+  </main>
 </body>
 </html>

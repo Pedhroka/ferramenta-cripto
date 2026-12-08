@@ -4,50 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resultado da decifragem</title>
-  <style>
-    body{font-family:system-ui,-apple-system,sans-serif;max-width:980px;margin:0 auto;padding:16px;background:#f5f6f8;color:#1c1e21}
-    h1{font-size:1.4rem;margin-bottom:4px}
-    .sub{color:#555;margin-top:0}
-    section{background:#fff;border-radius:10px;padding:16px;margin:12px 0;box-shadow:0 1px 3px #0002}
-    h2{font-size:1.05rem;margin:0 0 10px}
-    .hash-bloco{margin:10px 0;font-size:.92rem}
-    code{display:inline-block;margin-top:4px;padding:6px 10px;background:#f5f6f8;border:1px solid #e1e4e8;border-radius:6px;font-family:monospace;font-size:.88rem;word-break:break-all}
-    .ok{color:#1e7e34;font-weight:bold;background:#e8f6ec;border:1px solid #b7e4c7;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.92rem}
-    .falso{color:#8e1f14;font-weight:bold;background:#fdecea;border:1px solid #f0b8a0;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.92rem}
-    .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-    a.btn{display:inline-block;text-decoration:none;cursor:pointer;border:1px solid #3b6fd4;background:#eaf0ff;color:#1d3f8f;border-radius:6px;padding:7px 14px;font-size:.9rem;font-weight:500}
-    a.btn:hover{background:#d5e2ff}
-    a.btn-sec{border-color:#bbb;background:#fff;color:#1c1e21}
-    a.btn-sec:hover{background:#f0f2f5}
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>Decifragem concluída</h1>
-  <p class="sub">Verificação de integridade via SHA-256 e restauração do arquivo.</p>
+  <main>
+    <h1>Decifragem concluída</h1>
+    <p class="sub">Verificação de integridade via SHA-256 e restauração do arquivo.</p>
 
-  <section>
-    <h2>Hashes SHA-256</h2>
+    <section>
+      <h2>Hashes SHA-256</h2>
 
-    <div class="hash-bloco">
-      <strong>SHA-256 do original (calculado antes de cifrar):</strong><br>
-      <code>{{ r.sha256_original }}</code>
-    </div>
+      <div class="hash-bloco">
+        <strong>SHA-256 do original (calculado antes de cifrar):</strong><br>
+        <code>{{ r.sha256_original }}</code>
+      </div>
 
-    <div class="hash-bloco">
-      <strong>SHA-256 do arquivo restaurado:</strong><br>
-      <code>{{ r.sha256_restaurado }}</code>
-    </div>
+      <div class="hash-bloco">
+        <strong>SHA-256 do arquivo restaurado:</strong><br>
+        <code>{{ r.sha256_restaurado }}</code>
+      </div>
 
-    {% if r.confere %}
-      <div class="ok">Os hashes conferem: o arquivo foi restaurado sem alterações.</div>
-    {% else %}
-      <div class="falso">Os hashes NÃO conferem.</div>
-    {% endif %}
+      {% if r.confere %}
+        <div class="ok">Os hashes conferem: o arquivo foi restaurado sem alterações.</div>
+      {% else %}
+        <div class="falso">Os hashes NÃO conferem.</div>
+      {% endif %}
 
-    <div class="acoes">
-      <a class="btn" href="data:application/octet-stream;base64,{{ conteudo_b64 }}" download="arquivo_restaurado">Baixar arquivo restaurado</a>
-      <a class="btn btn-sec" href="/">Voltar</a>
-    </div>
-  </section>
+      <div class="acoes">
+        <a class="btn" href="data:application/octet-stream;base64,{{ conteudo_b64 }}" download="arquivo_restaurado">Baixar arquivo restaurado</a>
+        <a class="btn btn-sec" href="/">Voltar</a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

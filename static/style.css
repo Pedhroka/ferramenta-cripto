@@ -1,0 +1,147 @@
+/* Estilo compartilhado pelas telas da aplicacao (index.html e resultado.html). */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+  background: #f5f6f8;
+  color: #1c1e21;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin: 8px 0 4px;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 6px 0;
+  font-size: 0.93rem;
+}
+
+.sub {
+  color: #555;
+  margin-top: 0;
+}
+
+section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: 0 1px 3px #0002;
+}
+
+label {
+  display: block;
+  margin: 8px 0 4px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+input[type="file"] {
+  padding: 7px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #fcfcfd;
+  max-width: 100%;
+}
+
+button,
+a.btn {
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid #3b6fd4;
+  background: #eaf0ff;
+  color: #1d3f8f;
+  border-radius: 6px;
+  padding: 7px 14px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+button:hover,
+a.btn:hover {
+  background: #d5e2ff;
+}
+
+a.btn-sec {
+  border-color: #bbb;
+  background: #fff;
+  color: #1c1e21;
+}
+
+a.btn-sec:hover {
+  background: #f0f2f5;
+}
+
+:focus-visible {
+  outline: 3px solid #7aa7ff;
+  outline-offset: 2px;
+}
+
+.alerta-erro,
+.ok,
+.falso {
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 0.92rem;
+}
+
+.alerta-erro {
+  background: #fdecea;
+  border: 1px solid #f0b8a0;
+  color: #8e1f14;
+}
+
+.ok {
+  color: #1e7e34;
+  font-weight: bold;
+  background: #e8f6ec;
+  border: 1px solid #b7e4c7;
+}
+
+.falso {
+  color: #8e1f14;
+  font-weight: bold;
+  background: #fdecea;
+  border: 1px solid #f0b8a0;
+}
+
+.hash-bloco {
+  margin: 10px 0;
+  font-size: 0.92rem;
+}
+
+code {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: #f5f6f8;
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88rem;
+  word-break: break-all;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
