@@ -353,6 +353,76 @@ main {
   font-family: var(--mono);
 }
 
+/* Cenario: grade sutil no fundo e holofote que segue o cursor (definido por efeitos.js) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(90, 169, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 169, 255, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--sx, 50%) var(--sy, 30%),
+    rgba(61, 220, 151, 0.1),
+    transparent 60%
+  );
+}
+
+/* Inclinacao suave (tilt) e holofote local dos paineis */
+.tilt {
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  will-change: transform;
+}
+
+.painel,
+.fluxo li {
+  position: relative;
+}
+
+.painel > *,
+.fluxo li > * {
+  position: relative;
+  z-index: 1;
+}
+
+.painel::before,
+.fluxo li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  background: radial-gradient(
+    260px circle at var(--px, 50%) var(--py, 50%),
+    rgba(61, 220, 151, 0.14),
+    transparent 70%
+  );
+}
+
+.painel:hover::before,
+.fluxo li:hover::before {
+  opacity: 1;
+}
+
+.painel:hover,
+.fluxo li:hover {
+  box-shadow: 0 16px 40px #0008, 0 0 0 1px #3ddc9733;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
