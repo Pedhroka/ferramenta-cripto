@@ -12,12 +12,15 @@ from certificado_x509 import descrever_certificado, gerar_certificado  # noqa: E
 
 
 def pdf_minimo(texto=b"Documento de teste"):
-    """PDF valido com uma pagina, montado byte a byte (com tabela xref)."""
+    """PDF valido com uma pagina e texto visivel (fonte Helvetica), montado byte a byte."""
+    conteudo = b"BT /F1 24 Tf 72 700 Td (" + texto + b") Tj ET"
     objs = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
         b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << >> >>",
-        b"<< /Length %d >>\nstream\nq " % (len(texto) + 4) + texto + b" Q\nendstream",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+        b"/Resources << /Font << /F1 5 0 R >> >> >>",
+        b"<< /Length %d >>\nstream\n" % len(conteudo) + conteudo + b"\nendstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
     ]
     corpo = b"%PDF-1.4\n"
     offsets = []
