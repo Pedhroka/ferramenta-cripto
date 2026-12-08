@@ -1,4 +1,4 @@
-// Efeitos de mouse: holofote que segue o cursor e inclinacao (tilt) leve nos paineis.
+// Holofote de mouse: luz que segue o cursor no cenario e dentro de cada painel e cartao.
 // So roda em dispositivos com mouse e para quem nao pediu menos animacao.
 (function () {
   "use strict";
@@ -32,27 +32,16 @@
     { passive: true }
   );
 
-  // 2) Paineis e cartoes: holofote local e inclinacao. A area clicavel acompanha a inclinacao,
-  //    porque o navegador calcula o clique sobre a forma transformada.
+  // 2) Holofote local: a luz dentro de cada painel e cartao acompanha o cursor.
   document.querySelectorAll(".painel, .fluxo li").forEach(function (el) {
-    var inclinacao = el.classList.contains("painel") ? 2.5 : 6;
-    el.classList.add("tilt");
-
-    el.addEventListener("pointermove", function (e) {
-      var r = el.getBoundingClientRect();
-      var x = e.clientX - r.left;
-      var y = e.clientY - r.top;
-      el.style.setProperty("--px", x + "px");
-      el.style.setProperty("--py", y + "px");
-
-      var giroX = (y / r.height - 0.5) * -2 * inclinacao;
-      var giroY = (x / r.width - 0.5) * 2 * inclinacao;
-      el.style.transform =
-        "perspective(900px) rotateX(" + giroX.toFixed(2) + "deg) rotateY(" + giroY.toFixed(2) + "deg)";
-    });
-
-    el.addEventListener("pointerleave", function () {
-      el.style.transform = "";
-    });
+    el.addEventListener(
+      "pointermove",
+      function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--px", e.clientX - r.left + "px");
+        el.style.setProperty("--py", e.clientY - r.top + "px");
+      },
+      { passive: true }
+    );
   });
 })();
