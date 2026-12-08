@@ -2,36 +2,96 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>Criptografia hibrida de documentos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cofre de documentos · Criptografia híbrida</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Criptografia hibrida de documentos</h1>
-    <p><em>Ambiente educacional. Use somente arquivos de teste, rodando em localhost.</em></p>
+  <header class="topo">
+    <div class="marca">
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect x="9" y="20" width="30" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M16 20v-6a8 8 0 0 1 16 0v6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="24" cy="31" r="3" fill="currentColor"/>
+      </svg>
+      <div>
+        <h1>Cofre de documentos</h1>
+        <p class="sub">Criptografia híbrida: o conteúdo é cifrado e só o dono da chave privada consegue abrir.</p>
+      </div>
+    </div>
+    <ul class="selos" aria-label="Algoritmos usados">
+      <li>AES-256-CBC</li>
+      <li>RSA-2048 · OAEP</li>
+      <li>SHA-256</li>
+    </ul>
+  </header>
 
+  <main>
     {% if erro %}
-      <p style="color: #b00020;"><strong>Erro:</strong> {{ erro }}</p>
+      <div class="alerta alerta-erro" role="alert"><strong>Erro:</strong> {{ erro }}</div>
     {% endif %}
 
-    <section>
-      <h2>1. Cifrar</h2>
-      <p>Envie o arquivo e a chave publica do destinatario (publica.pem).</p>
+    <ol class="fluxo" aria-label="Como o arquivo é protegido">
+      <li><b>01 · ARQUIVO</b>Seu documento original, de qualquer tipo.</li>
+      <li><b>02 · AES-256</b>Uma chave aleatória cifra o conteúdo.</li>
+      <li><b>03 · RSA-2048</b>A chave pública protege a chave AES.</li>
+      <li><b>04 · PACOTE</b>Um ZIP com o conteúdo cifrado e a chave protegida.</li>
+    </ol>
+
+    <section class="painel" aria-labelledby="titulo-cifrar">
+      <h2 id="titulo-cifrar">1. Cifrar</h2>
+      <p>Envie o arquivo e a chave pública do destinatário (<code>publica.pem</code>).</p>
       <form method="post" action="{{ url_for('rota_cifrar') }}" enctype="multipart/form-data">
-        <p><label>Arquivo: <input type="file" name="arquivo" required></label></p>
-        <p><label>Chave publica: <input type="file" name="chave_publica" accept=".pem" required></label></p>
-        <button type="submit">Cifrar e baixar pacote</button>
+        <div class="campo">
+          <span class="campo-rotulo">Arquivo a cifrar</span>
+          <label class="seletor">
+            <input type="file" name="arquivo" required>
+            <span class="botao-seletor">Escolher arquivo</span>
+            <span class="nome">Nenhum arquivo selecionado</span>
+          </label>
+        </div>
+
+        <div class="campo">
+          <span class="campo-rotulo">Chave pública do destinatário</span>
+          <label class="seletor">
+            <input type="file" name="chave_publica" accept=".pem" required>
+            <span class="botao-seletor">Escolher chave</span>
+            <span class="nome">Nenhuma chave selecionada (.pem)</span>
+          </label>
+        </div>
+
+        <button class="botao-primario" type="submit">Cifrar e baixar pacote</button>
       </form>
     </section>
 
-    <section>
-      <h2>2. Decifrar</h2>
-      <p>Envie o pacote_cifrado.zip e a sua chave privada (privada.pem).</p>
+    <section class="painel" aria-labelledby="titulo-decifrar">
+      <h2 id="titulo-decifrar">2. Decifrar</h2>
+      <p>Envie o <code>pacote_cifrado.zip</code> e a sua chave privada (<code>privada.pem</code>).</p>
       <form method="post" action="{{ url_for('rota_decifrar') }}" enctype="multipart/form-data">
-        <p><label>Pacote: <input type="file" name="pacote" accept=".zip" required></label></p>
-        <p><label>Chave privada: <input type="file" name="chave_privada" accept=".pem" required></label></p>
-        <button type="submit">Decifrar</button>
+        <div class="campo">
+          <span class="campo-rotulo">Pacote cifrado</span>
+          <label class="seletor">
+            <input type="file" name="pacote" accept=".zip" required>
+            <span class="botao-seletor">Escolher pacote</span>
+            <span class="nome">Nenhum pacote selecionado (.zip)</span>
+          </label>
+        </div>
+
+        <div class="campo">
+          <span class="campo-rotulo">Sua chave privada</span>
+          <label class="seletor">
+            <input type="file" name="chave_privada" accept=".pem" required>
+            <span class="botao-seletor">Escolher chave</span>
+            <span class="nome">Nenhuma chave selecionada (.pem)</span>
+          </label>
+        </div>
+
+        <button class="botao-primario" type="submit">Decifrar</button>
       </form>
     </section>
+
+    <p class="rodape">Ambiente educacional. Use somente arquivos de teste, rodando em localhost.</p>
   </main>
 </body>
 </html>
