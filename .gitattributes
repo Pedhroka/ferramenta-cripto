@@ -1,0 +1,3 @@
+# PDFs sao binarios: o Git nao pode converter quebras de linha (CRLF/LF).
+# Uma conversao quebra a assinatura digital, pois ela cobre os bytes exatos do arquivo.
+*.pdf binary
