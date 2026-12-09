@@ -35,6 +35,20 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+**No PowerShell** (o comando `.venv\Scripts\activate` é do Prompt de Comando):
+
+```
+.\.venv\Scripts\Activate.ps1
+```
+
+Se o PowerShell bloquear o script, rode uma vez (não precisa de administrador):
+
+```
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+Se `python --version` mostrar `Python was not found`, o Python não está instalado de verdade: o comando `python` está apontando para o atalho da Microsoft Store. Instale o Python pelo site python.org, marque **Add python.exe to PATH** na primeira tela, feche e reabra o PowerShell. Se o erro continuar, desative os aliases do `python.exe` em Configurações > Aplicativos > Aliases de execução de aplicativo.
+
 Para usar outro caminho do OpenSSL:
 
 ```

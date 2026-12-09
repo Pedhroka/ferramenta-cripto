@@ -4,6 +4,13 @@ Aplicacao Flask que cifra e decifra documentos com OpenSSL: AES-256-CBC para o c
 
 Uso educacional, rodando somente em localhost com arquivos de teste.
 
+## Integrantes
+- Davy Aparecido Ferreira Marcelino
+- Carlos Henrique Marcelino Ferreira
+- Pedro Antonio Barros de Sousa
+
+Trabalho pratico de Seguranca de Software (UniRV, 2026).
+
 ## Requisitos
 - Python 3.10 ou superior
 - OpenSSL (no Git for Windows, em `C:\Program Files\Git\ucrt64\bin\openssl.exe`). Se estiver em outro lugar, defina a variavel `OPENSSL_BIN` com o caminho completo.
